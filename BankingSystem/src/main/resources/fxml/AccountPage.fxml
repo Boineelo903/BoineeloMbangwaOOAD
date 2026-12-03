@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml" fx:controller="banking.ui.AccountController">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label fx:id="welcomeLabel" text="Welcome" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Logout" onAction="#handleLogout"/>
+    </HBox>
+    <HBox spacing="8">
+        <ComboBox fx:id="accountTypeCombo"/>
+        <TextField fx:id="accountNumberField" promptText="Account #"/>
+        <TextField fx:id="amountField" promptText="Amount"/>
+        <Button text="New Account" onAction="#handleCreateAccount"/>
+    </HBox>
+    <HBox spacing="8">
+        <Button text="Deposit" onAction="#handleDeposit"/>
+        <Button text="Withdraw" onAction="#handleWithdraw"/>
+    </HBox>
+    <ListView fx:id="accountListView" VBox.vgrow="ALWAYS"/>
+    <Label fx:id="statusLabel"/>
+</VBox>
